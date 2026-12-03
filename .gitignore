@@ -34,6 +34,10 @@ reports/generated/*
 !reports/generated/.gitkeep
 reports/evaluation/*
 !reports/evaluation/.gitkeep
+data/ledgers/*
+!data/ledgers/.gitkeep
+data/evidence_log/*
+!data/evidence_log/.gitkeep
 
 # OS / Editor
 .DS_Store

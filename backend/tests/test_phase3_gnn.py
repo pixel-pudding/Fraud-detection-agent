@@ -5,6 +5,12 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+
+torch = pytest.importorskip(
+    "torch",
+    reason="PyTorch / PyTorch Geometric are optional; the Phase 3 GNN tests are "
+           "skipped where they are not installed.",
+)
 import torch
 
 from pvfic.bench.generator import generate_case

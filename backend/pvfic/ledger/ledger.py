@@ -441,3 +441,15 @@ def verify_case_ledger(
     }
 
     return result
+
+
+def validate_chain(ledger_path: Path | str) -> LedgerValidationResult:
+    """Validate a ledger file without constructing a ProvenanceLedger first.
+
+    ``ProvenanceLedger.validate_chain()`` checks an in-memory ledger and
+    ``ProvenanceLedger.validate_file()`` checks one on disk. Callers (the
+    offline verification CLI and the Phase 4 tests) import this name at module
+    level and pass a path, so it is provided here as the public offline entry
+    point and delegates to the staticmethod.
+    """
+    return ProvenanceLedger.validate_file(ledger_path)
