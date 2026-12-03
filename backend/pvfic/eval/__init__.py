@@ -1,1 +1,1 @@
-"""Evaluation harness, baselines B0-B4, and metrics."""
+"""Research evaluation: trap families, five-arm benchmark and the fault sweep."""
