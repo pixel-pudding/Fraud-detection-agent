@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from pvfic import __version__
 from pvfic.api.routes.health import router as health_router
+from pvfic.api.routes.investigation import router as investigation_router
 from pvfic.config import get_settings
 
 
@@ -46,6 +47,7 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(health_router)
+    app.include_router(investigation_router)
     return app
 
 
