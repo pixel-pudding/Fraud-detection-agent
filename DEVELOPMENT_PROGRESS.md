@@ -1,6 +1,6 @@
 # PVFIC Development Progress
 
-## Current phase: Phases 1–6 and 8 complete; Phase 7 backend complete, dashboard UI outstanding
+## Current phase: Phases 1–8 complete; Phase 9 in progress
 
 Verified on Linux with Python 3.13: `29 passed, 1 skipped` (the skip is the Phase 3 GNN suite, which needs PyTorch Geometric). Benchmark and sweep reproduce from a single command.
 
@@ -12,7 +12,7 @@ Verified on Linux with Python 3.13: `29 passed, 1 skipped` (the skip is the Phas
 - [x] **Phase 4** Claim schema freeze, six deterministic verifiers, contradiction engine, provenance ledger and offline validation (`validate_chain`)
 - [x] **Phase 5** Typed Evidence API (`pvfic.evidence.api`), five investigation agents, step-budgeted planner, model backends (mock / Anthropic / OpenAI-compatible / Gemini / Ollama), claim de-duplication
 - [x] **Phase 6** Verification-gated report compiler, citation gate, verifier-guided repair round, Report Integrity Invariant audit (I1–I5)
-- [~] **Phase 7** Investigation API complete (`/cases`, `/investigate`, `/report`, `/trace`, `/evidence`, `/ledger`); the React dashboard panels still need building against those endpoints
+- [x] **Phase 7** Investigation API (`/cases`, `/investigate`, `/demo`, `/report`, `/trace`, `/evidence`, `/ledger`, `/ledger/tamper`) and the React dashboard: claim trace, compiled case file, withheld evidence, hash-chain viewer with a live tamper demonstration, and a model-error-rate control that makes the gate visible
 - [x] **Phase 8** Five model-fault families (`F1–F5`), five-arm benchmark on an identical claim set, fault-rate sweep, tamper experiment, [RESULTS.md](RESULTS.md)
 - [~] **Phase 9** End-to-end verification and the demo script are in place (`python -m pvfic demo`); the hand-audit write-up and a live-model run are still to do
 
@@ -37,7 +37,7 @@ Verified on Linux with Python 3.13: `29 passed, 1 skipped` (the skip is the Phas
 
 ### Known issues and trade-offs
 
-- The React dashboard is the main outstanding deliverable. The endpoints it needs are live and tested.
+- The dashboard is a single page by choice. Per-case graph visualisation (Cytoscape is already a dependency) is the obvious next addition.
 - `A2_self_check` is a configured stand-in for model self-verification, not a measurement of any model. Replacing it with a live model call is the clearest next experiment.
 - No live-model run yet. The backends are implemented and one flag switches them on; the work is running it, reading the failures and reporting them honestly.
 - At a 0% model fault rate the unverified arm still shows unsupported statements, because claims can be `DISPUTED` by the dataset's own planted record traps. That is the contradiction engine doing its job on conflicting data, not a model error.

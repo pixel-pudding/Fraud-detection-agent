@@ -12,4 +12,15 @@ export default defineConfig({
       },
     },
   },
+  // `npm run preview` serves the production build; it needs the same proxy so
+  // a built dashboard can be demonstrated without the dev server.
+  preview: {
+    port: 4173,
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:8000",
+        changeOrigin: true,
+      },
+    },
+  },
 });

@@ -48,6 +48,8 @@ def create_app() -> FastAPI:
 
     app.include_router(health_router)
     app.include_router(investigation_router)
+    # Mirrored under /api so the Vite dev proxy reaches the same routes.
+    app.include_router(investigation_router, prefix="/api")
     return app
 
 

@@ -107,10 +107,8 @@ def get_report(case_id: str, fault_rate: float = 0.0) -> dict:
             "violations": [v.to_dict() for v in run.violations]}
 
 
-@router.get("/cases/{case_id}/trace")
-def get_trace(case_id: str, fault_rate: float = 0.0) -> dict:
-    """Every claim with its verdict and citation check: the audit view."""
-    run = _investigate(case_id, InvestigateRequest(fault_rate=fault_rate))
+def _trace_rows(run) -> list[dict]:
+    published = run.publishable_ids()
     rows = []
     for claim in run.claims:
         result = run.results.get(claim.claim_id)
@@ -128,9 +126,65 @@ def get_trace(case_id: str, fault_rate: float = 0.0) -> dict:
             "citation_ok": check.ok if check else None,
             "citation_reason": check.reason if check else "",
             "supporting_claim_ids": list(claim.supporting_claim_ids),
-            "published": claim.claim_id in run.publishable_ids(),
+            "published": claim.claim_id in published,
         })
-    return {"case_id": case_id, "claims": rows, "stats": run.stats}
+    return rows
+
+
+@router.post("/cases/{case_id}/demo")
+def demo(case_id: str, request: InvestigateRequest | None = None) -> dict:
+    """Everything the dashboard needs, from a single pipeline run.
+
+    The report and the claim trace must come from the *same* investigation or
+    the two panels would disagree whenever faults are being injected, so they
+    are produced together here rather than by separate endpoints.
+    """
+    run = _investigate(case_id, request or InvestigateRequest())
+    ledger_path = _ledger_dir() / f"{case_id}.jsonl"
+    ledger_entries: list[dict] = []
+    ledger_valid: bool | None = None
+    if ledger_path.exists():
+        ledger = ProvenanceLedger.load(ledger_path)
+        validation = validate_chain(ledger_path)
+        ledger_valid = validation.valid
+        ledger_entries = [
+            {"sequence_number": entry.sequence_number, "actor": entry.actor,
+             "operation": entry.operation, "current_hash": entry.current_hash}
+            for entry in ledger.entries
+        ]
+    return {
+        "case_id": case_id,
+        "subject_account_id": run.subject_account_id,
+        "report": run.report.to_dict(),
+        "report_text": run.report.as_text(),
+        "trace": _trace_rows(run),
+        "stats": run.stats,
+        "violations": [v.to_dict() for v in run.violations],
+        "ledger": {"valid": ledger_valid, "entries": ledger_entries,
+                   "total_entries": len(ledger_entries)},
+    }
+
+
+@router.post("/cases/{case_id}/ledger/tamper")
+def tamper(case_id: str) -> dict:
+    """Edit one past ledger entry and show the chain localise the edit.
+
+    Operates on a copy, so the case's real ledger is left intact.
+    """
+    from pvfic.cli import tamper_test
+
+    path = _ledger_dir() / f"{case_id}.jsonl"
+    if not path.exists():
+        raise HTTPException(status_code=404,
+                            detail=f"no ledger for {case_id}; run the investigation first")
+    return tamper_test(path)
+
+
+@router.get("/cases/{case_id}/trace")
+def get_trace(case_id: str, fault_rate: float = 0.0) -> dict:
+    """Every claim with its verdict and citation check: the audit view."""
+    run = _investigate(case_id, InvestigateRequest(fault_rate=fault_rate))
+    return {"case_id": case_id, "claims": _trace_rows(run), "stats": run.stats}
 
 
 @router.get("/cases/{case_id}/evidence")

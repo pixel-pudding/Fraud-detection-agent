@@ -127,3 +127,523 @@ body {
   background: var(--accent-amber-soft);
   color: var(--accent-amber);
 }
+
+/* ---------------------------------------------------------------
+   Investigation dashboard
+   Built on the tokens above: sage for what passed, amber for what
+   needs attention, mono for anything a reader might check by hand.
+   --------------------------------------------------------------- */
+
+.pvfic-main > * + * {
+  margin-top: 1.15rem;
+}
+
+.pvfic-intro-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.pvfic-intro p {
+  margin: 0 0 0.6rem;
+  max-width: 78ch;
+  color: var(--text-secondary);
+}
+
+.pvfic-intro-ask {
+  color: var(--text-primary) !important;
+  font-weight: 500;
+}
+
+.pvfic-pipeline {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+}
+
+.pvfic-pipeline li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem 0.2rem 0.3rem;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.pvfic-pipeline-index {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-sage);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/* controls ------------------------------------------------------ */
+
+.pvfic-controls {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(260px, 1.2fr) auto;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.pvfic-control--action {
+  align-self: center;
+}
+
+.pvfic-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.pvfic-select {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.pvfic-hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+
+.pvfic-stops {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.pvfic-stop {
+  flex: 1;
+  padding: 0.4rem 0.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.pvfic-stop.is-active {
+  background: var(--accent-sage);
+  border-color: var(--accent-sage);
+  color: #fff;
+  font-weight: 600;
+}
+
+.pvfic-button {
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-sage);
+  background: linear-gradient(180deg, var(--accent-sage), var(--accent-sage-hover));
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pvfic-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.pvfic-button--ghost {
+  margin-top: 0.9rem;
+  background: var(--bg-surface);
+  color: var(--accent-amber);
+  border-color: var(--accent-amber);
+}
+
+/* stats --------------------------------------------------------- */
+
+.pvfic-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.pvfic-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.95rem 1rem;
+}
+
+.pvfic-stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  line-height: 1.1;
+}
+
+.pvfic-stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pvfic-stat-note {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.pvfic-stat--headline {
+  background: linear-gradient(180deg, var(--accent-sage-soft), var(--bg-surface));
+  border-color: var(--accent-sage);
+}
+
+.pvfic-stat--headline .pvfic-stat-value {
+  color: var(--accent-sage);
+}
+
+/* panels -------------------------------------------------------- */
+
+.pvfic-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.pvfic-panel-head {
+  margin-bottom: 0.9rem;
+}
+
+.pvfic-panel-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pvfic-step {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-sage-soft);
+  color: var(--accent-sage);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pvfic-panel-note {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.pvfic-section-title {
+  margin: 1.1rem 0 0.4rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+/* claim table --------------------------------------------------- */
+
+.pvfic-table-wrap {
+  max-height: 560px;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.pvfic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.pvfic-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-subtle);
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pvfic-table td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.pvfic-table tr.is-blocked {
+  background: #fcfaf5;
+  color: var(--text-muted);
+}
+
+.pvfic-claim-id {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.pvfic-claim-predicate {
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.pvfic-claim-agent {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.pvfic-mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.pvfic-why {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  max-width: 34ch;
+}
+
+.pvfic-chip {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.pvfic-chip--verified { background: var(--status-verified-bg); color: var(--status-verified); }
+.pvfic-chip--refuted { background: var(--status-refuted-bg); color: var(--status-refuted); }
+.pvfic-chip--unsupported { background: var(--status-unsupported-bg); color: var(--status-unsupported); }
+.pvfic-chip--disputed { background: var(--status-disputed-bg); color: var(--status-disputed); }
+
+/* case file ----------------------------------------------------- */
+
+.pvfic-findings {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.84rem;
+}
+
+.pvfic-findings li {
+  margin-bottom: 0.6rem;
+}
+
+.pvfic-origin {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.pvfic-assessment {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.pvfic-contradictions {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--accent-amber);
+}
+
+.pvfic-withheld {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pvfic-withheld li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  font-size: 0.76rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.pvfic-withheld-id {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.pvfic-withheld-reason {
+  color: var(--text-secondary);
+}
+
+.pvfic-empty,
+.pvfic-empty-state {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.pvfic-empty-state {
+  text-align: center;
+  padding: 2rem;
+}
+
+.pvfic-error {
+  border-color: var(--status-refuted);
+  color: var(--status-refuted);
+  font-size: 0.85rem;
+}
+
+/* ledger -------------------------------------------------------- */
+
+.pvfic-ledger {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.pvfic-ledger-row {
+  display: grid;
+  grid-template-columns: 36px 160px 1fr 110px;
+  gap: 0.6rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.76rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pvfic-ledger-row:nth-child(odd) {
+  background: #fbfaf7;
+}
+
+.pvfic-ledger-seq,
+.pvfic-ledger-hash {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.pvfic-ledger-actor { font-weight: 600; }
+.pvfic-ledger-op { color: var(--text-secondary); font-family: var(--font-mono); }
+
+.pvfic-ledger-more {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.pvfic-tamper {
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.8rem;
+}
+
+.pvfic-tamper p { margin: 0 0 0.45rem; }
+
+.pvfic-footnote {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .pvfic-split { grid-template-columns: 1fr; }
+  .pvfic-stats { grid-template-columns: repeat(2, 1fr); }
+  .pvfic-controls { grid-template-columns: 1fr; }
+}
+
+/* Grid children default to min-width:auto, so a wide table inside one column
+   pushes the other column out of shape. */
+.pvfic-split > * {
+  min-width: 0;
+}
+
+.pvfic-split {
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.pvfic-panel--scroll {
+  max-height: 640px;
+  overflow: auto;
+}
+
+.pvfic-table-wrap--short {
+  max-height: 420px;
+}
+
+.pvfic-reason {
+  color: var(--text-secondary);
+  max-width: 70ch;
+}
+
+/* The verdict is the point of the claim table, so the columns are fixed
+   rather than content-sized: an auto layout let a long value push the
+   verdict chip out of view. */
+.pvfic-table {
+  table-layout: fixed;
+}
+
+.pvfic-table th:nth-child(1), .pvfic-table td:nth-child(1) { width: 34%; }
+.pvfic-table th:nth-child(2), .pvfic-table td:nth-child(2) { width: 21%; }
+.pvfic-table th:nth-child(3), .pvfic-table td:nth-child(3) { width: 21%; }
+.pvfic-table th:nth-child(4), .pvfic-table td:nth-child(4) { width: 24%; }
+
+.pvfic-table td {
+  overflow-wrap: anywhere;
+}
+
+/* the withheld table carries prose, so it keeps a wide reason column */
+.pvfic-table-wrap--short .pvfic-table th:nth-child(1),
+.pvfic-table-wrap--short .pvfic-table td:nth-child(1) { width: 12%; }
+.pvfic-table-wrap--short .pvfic-table th:nth-child(2),
+.pvfic-table-wrap--short .pvfic-table td:nth-child(2) { width: 20%; }
+.pvfic-table-wrap--short .pvfic-table th:nth-child(3),
+.pvfic-table-wrap--short .pvfic-table td:nth-child(3) { width: 68%; }
+
+.pvfic-why {
+  max-width: none;
+}
+
+/* predicates are long identifiers; give them room rather than hyphenating
+   them mid-word */
+.pvfic-table th:nth-child(1), .pvfic-table td:nth-child(1) { width: 38%; }
+.pvfic-table th:nth-child(2), .pvfic-table td:nth-child(2) { width: 19%; }
+.pvfic-table th:nth-child(3), .pvfic-table td:nth-child(3) { width: 19%; }
+.pvfic-table th:nth-child(4), .pvfic-table td:nth-child(4) { width: 24%; }
+
+.pvfic-claim-predicate {
+  font-size: 0.76rem;
+  overflow-wrap: break-word;
+}

@@ -53,12 +53,33 @@ pytest backend/tests backend/pvfic/tests     # 29 tests
 
 On Windows PowerShell, prefix with the virtual environment, e.g. `.\.venv\Scripts\python.exe -m pvfic demo`.
 
-### API and dashboard
+### The dashboard
+
+Two terminals:
 
 ```bash
+# 1. the backend
 python -m uvicorn pvfic.api.app:app --reload --host 127.0.0.1 --port 8000
-cd frontend && npm install && npm run dev
+
+# 2. the dashboard
+cd frontend && npm install && npm run dev        # http://localhost:5173
 ```
+
+The page is built to be understood by someone who has not read the code. It
+shows, for one case:
+
+1. **What the agents claimed** — every claim, what it asserts, what the verifier
+   recomputed from the records, and whether the two agree.
+2. **What reached the case file** — the compiled findings and the assessment,
+   each sentence written from the verifier's own numbers with its records named.
+3. **Evidence withheld** — every claim the system refused, with the reason.
+4. **The audit trail** — the hash-chained ledger, and a button that edits one
+   past entry on a copy so you can watch the chain name the entry that changed.
+
+The control strip has a *model error rate*. At 0% the model is careful; at 40%
+two claims in five are corrupted on purpose. Turning it up fills the withheld
+panel while the findings stay clean and "unverified statements published" stays
+at zero — that counter is the whole argument of the project in one number.
 
 | endpoint | what it serves |
 |---|---|
