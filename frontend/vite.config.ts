@@ -2,6 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
+  // relative asset paths so the built app can be hosted from any sub-path
+  base: "./",
   plugins: [react()],
   server: {
     port: 5173,

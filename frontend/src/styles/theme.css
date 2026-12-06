@@ -647,3 +647,122 @@ body {
   font-size: 0.76rem;
   overflow-wrap: break-word;
 }
+
+/* ===============================================================
+   Walkthrough — the guided demo
+   Shown to people who have not read the code: bigger type, plain
+   words in front, technical names kept small beside them.
+   =============================================================== */
+
+.pvfic-header-right { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+
+.wk-modes { display: flex; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; }
+.wk-mode { padding: .3rem .7rem; border: 0; background: var(--bg-surface); font-size: .78rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+.wk-mode.on { background: var(--accent-sage); color: #fff; }
+
+.wk > * + * { margin-top: 1rem; }
+
+.wk-setup { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.wk-label { display: block; font-size: .73rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-bottom: .4rem; }
+.wk-select { width: 100%; padding: .45rem .6rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-surface); font-size: .88rem; color: var(--text-primary); }
+.wk-hint { margin: .45rem 0 0; font-size: .78rem; color: var(--text-muted); }
+.wk-stops { display: flex; gap: .35rem; }
+.wk-stop { flex: 1; padding: .45rem .3rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-surface); font-size: .82rem; cursor: pointer; color: var(--text-secondary); }
+.wk-stop.on { background: var(--accent-sage); border-color: var(--accent-sage); color: #fff; font-weight: 600; }
+
+/* step rail */
+.wk-rail { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: .4rem; margin: 0; padding: 0; }
+.wk-rail-step { width: 100%; display: flex; align-items: center; gap: .45rem; padding: .5rem .6rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-surface); cursor: pointer; text-align: left; font-size: .78rem; color: var(--text-secondary); }
+.wk-rail-step.done { border-color: var(--accent-sage-soft); }
+.wk-rail-step.on { border-color: var(--accent-sage); background: var(--accent-sage-soft); color: var(--text-primary); font-weight: 600; }
+.wk-rail-num { width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: var(--bg-subtle); color: var(--text-muted); display: grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.wk-rail-step.on .wk-rail-num, .wk-rail-step.done .wk-rail-num { background: var(--accent-sage); color: #fff; }
+
+/* stage */
+.wk-stage { min-height: 400px; }
+.wk-stage-title { margin: 0 0 .25rem; font-size: 1.25rem; }
+.wk-stage-caption { margin: 0 0 1.25rem; font-size: .92rem; color: var(--text-secondary); max-width: 80ch; }
+.wk-line { font-size: .82rem; color: var(--text-muted); margin: .8rem 0 0; }
+
+.wk-account, .wk-agent, .wk-claim, .wk-log-row { transition: opacity .35s ease, transform .35s ease; }
+.wk-rev-out { opacity: 0; transform: translateY(8px); }
+.wk-rev-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .wk-rev-out { opacity: 1; transform: none; } }
+
+/* step 1 — the bank */
+.wk-counts { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; font-size: .85rem; color: var(--text-secondary); }
+.wk-counts b { font-size: 1.1rem; font-family: var(--font-mono); color: var(--text-primary); margin-right: .25rem; }
+.wk-accounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; }
+.wk-account { position: relative; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: .75rem; background: var(--bg-surface); }
+.wk-account.is-subject { border-color: var(--accent-amber); background: var(--accent-amber-soft); }
+.wk-badge { position: absolute; top: -9px; left: .6rem; background: var(--accent-amber); color: #fff; font-size: .64rem; font-weight: 700; padding: .1rem .4rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+.wk-holder { font-weight: 600; font-size: .83rem; }
+.wk-acct-id { font-family: var(--font-mono); font-size: .7rem; color: var(--text-muted); }
+.wk-acct-meta { font-size: .73rem; color: var(--text-muted); margin-top: .2rem; }
+.wk-flow { display: flex; gap: .6rem; margin-top: .45rem; font-size: .76rem; font-family: var(--font-mono); }
+.wk-flow .in { color: var(--status-verified); }
+.wk-flow .out { color: var(--text-secondary); }
+
+/* step 2 — the specialists */
+.wk-agents { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; }
+.wk-agent { border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: .8rem; }
+.wk-agent-title { font-weight: 600; font-size: .86rem; }
+.wk-agent-does { font-size: .75rem; color: var(--text-muted); margin-top: .2rem; min-height: 2.4em; }
+.wk-agent-reads { margin-top: .5rem; font-family: var(--font-mono); font-size: .74rem; color: var(--accent-sage); font-weight: 600; }
+
+/* steps 3 and 4 — claims and checking */
+.wk-claims { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+.wk-claim { border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: .75rem; background: var(--bg-surface); }
+.wk-claim.tone-ok { border-color: var(--status-verified); background: var(--status-verified-bg); }
+.wk-claim.tone-bad { border-color: var(--status-refuted); background: var(--status-refuted-bg); }
+.wk-claim.tone-warn { border-color: var(--status-disputed); background: var(--status-disputed-bg); }
+.wk-claim-head { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+.wk-claim-what { font-weight: 600; font-size: .83rem; }
+.wk-verdict { font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.wk-verdict.tone-ok { color: var(--status-verified); }
+.wk-verdict.tone-bad { color: var(--status-refuted); }
+.wk-verdict.tone-warn { color: var(--status-disputed); }
+.wk-claim-value { font-family: var(--font-mono); font-size: .95rem; margin-top: .35rem; }
+.wk-claim-value s { color: var(--text-muted); font-size: .85rem; }
+.wk-claim-proof { margin-top: .4rem; font-size: .72rem; color: var(--text-muted); display: flex; justify-content: space-between; gap: .5rem; }
+.wk-tech { font-family: var(--font-mono); font-size: .66rem; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%; }
+.wk-claim-why { margin-top: .4rem; font-size: .76rem; color: var(--text-secondary); }
+
+/* step 5 — the report */
+.wk-report-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; align-items: start; }
+.wk-paper { border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1rem 1.1rem; background: #fffdf9; }
+.wk-paper-head { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-bottom: .5rem; }
+.wk-paper-list { margin: 0; padding-left: 1.1rem; font-size: .84rem; }
+.wk-paper-list li { margin-bottom: .55rem; }
+.wk-paper-assess { margin-top: 1rem; padding-top: .8rem; border-top: 1px dashed var(--border-subtle); font-size: .82rem; color: var(--text-secondary); }
+.wk-refused { border: 1px solid var(--status-refuted); border-radius: var(--radius-sm); padding: 1rem; background: var(--status-refuted-bg); }
+.wk-refused-head { font-weight: 700; font-size: .85rem; color: var(--status-refuted); }
+.wk-refused ul { margin: .6rem 0 0; padding-left: 1rem; font-size: .79rem; }
+.wk-refused li { margin-bottom: .4rem; }
+.wk-verdict-bar { margin-top: 1.1rem; padding: .9rem 1.1rem; border-radius: var(--radius-sm); background: linear-gradient(180deg, var(--accent-sage-soft), var(--bg-surface)); border: 1px solid var(--accent-sage); display: flex; align-items: center; gap: .8rem; font-size: .9rem; }
+.wk-big { font-size: 2.1rem; font-weight: 700; font-family: var(--font-mono); color: var(--accent-sage); line-height: 1; }
+
+/* step 6 — the logbook */
+.wk-log { border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden; }
+.wk-log-row { display: grid; grid-template-columns: 34px 170px 1fr 100px; gap: .6rem; padding: .35rem .7rem; font-size: .78rem; border-bottom: 1px solid var(--border-subtle); }
+.wk-log-row:nth-child(odd) { background: #fbfaf7; }
+.wk-log-seq, .wk-log-hash { font-family: var(--font-mono); color: var(--text-muted); }
+.wk-log-actor { font-weight: 600; }
+.wk-log-op { color: var(--text-secondary); }
+.wk-log-more { padding: .35rem .7rem; }
+.wk-tamper { margin-top: .8rem; padding: .85rem; border-radius: var(--radius-sm); background: var(--bg-subtle); font-size: .83rem; }
+.wk-tamper p { margin: 0 0 .4rem; }
+
+/* controls */
+.wk-controls { display: flex; align-items: center; gap: .6rem; }
+.wk-button { padding: .55rem 1.3rem; border-radius: var(--radius-sm); border: 1px solid var(--accent-sage); background: linear-gradient(180deg, var(--accent-sage), var(--accent-sage-hover)); color: #fff; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.wk-button.ghost { background: var(--bg-surface); color: var(--text-secondary); border-color: var(--border-strong); }
+.wk-button:disabled { opacity: .45; cursor: default; }
+.wk-progress { margin-left: auto; font-size: .78rem; color: var(--text-muted); font-family: var(--font-mono); }
+
+@media (max-width: 1100px) {
+  .wk-setup, .wk-report-grid { grid-template-columns: 1fr; }
+  .wk-rail { grid-template-columns: repeat(3, 1fr); }
+  .wk-accounts, .wk-agents, .wk-claims { grid-template-columns: repeat(2, 1fr); }
+}
+.wk-refused-count { font-family: var(--font-mono); font-size: .72rem; font-weight: 700; color: var(--status-refuted); margin-left: .4rem; }

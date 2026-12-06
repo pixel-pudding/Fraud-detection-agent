@@ -64,7 +64,43 @@ export interface RunStats {
   seconds: number;
 }
 
+export interface BankAccount {
+  account_id: string;
+  holder_name: string;
+  account_type: string;
+  country: string;
+  risk_tier: string;
+  is_subject: boolean;
+  in_cents: number;
+  out_cents: number;
+  txn_count: number;
+}
+
+export interface BankTxn {
+  txn_id: string;
+  timestamp: string;
+  src: string;
+  dst: string;
+  amount_cents: number;
+  channel: string;
+}
+
+export interface BankView {
+  accounts: BankAccount[];
+  transactions: BankTxn[];
+  counts: { transactions: number; accounts: number; devices: number; complaints: number };
+}
+
+export interface AgentRunSummary {
+  agent: string;
+  claims: number;
+  evidence_calls: number;
+  cost: number;
+}
+
 export interface DemoRun {
+  bank: BankView;
+  agents: AgentRunSummary[];
   case_id: string;
   subject_account_id: string;
   report: {
@@ -89,6 +125,31 @@ export interface TamperResult {
   edited_operation: string;
 }
 
+/** Recorded runs, used when no backend is reachable.
+ *
+ * The hosted copy of this dashboard has no Python process behind it, so the
+ * same components replay runs captured from the real pipeline. Everything the
+ * page shows is output of an actual investigation either way; only the source
+ * differs, and the header says which one is in use.
+ */
+let recorded: Promise<RecordedBundle> | null = null;
+export let usingRecorded = false;
+
+interface RecordedBundle {
+  cases: CaseSummary[];
+  runs: Record<string, DemoRun & { tamper: TamperResult }>;
+}
+
+function loadRecorded(): Promise<RecordedBundle> {
+  if (!recorded) {
+    recorded = fetch("./runs.json").then((response) => {
+      if (!response.ok) throw new Error("no recorded runs available");
+      return response.json() as Promise<RecordedBundle>;
+    });
+  }
+  return recorded;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`/api${path}`, {
     headers: { "Content-Type": "application/json" },
@@ -102,18 +163,67 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  cases: (limit = 40) =>
-    request<{ count: number; cases: CaseSummary[] }>(`/cases?limit=${limit}`),
+  async cases(limit = 40): Promise<{ count: number; cases: CaseSummary[] }> {
+    try {
+      return await request<{ count: number; cases: CaseSummary[] }>(`/cases?limit=${limit}`);
+    } catch {
+      const bundle = await loadRecorded();
+      usingRecorded = true;
+      return { count: bundle.cases.length, cases: bundle.cases };
+    }
+  },
 
-  run: (caseId: string, faultRate: number) =>
-    request<DemoRun>(`/cases/${caseId}/demo`, {
-      method: "POST",
-      body: JSON.stringify({ backend: "mock", fault_rate: faultRate }),
-    }),
+  async run(caseId: string, faultRate: number): Promise<DemoRun> {
+    if (!usingRecorded) {
+      try {
+        return await request<DemoRun>(`/cases/${caseId}/demo`, {
+          method: "POST",
+          body: JSON.stringify({ backend: "mock", fault_rate: faultRate }),
+        });
+      } catch {
+        usingRecorded = true;
+      }
+    }
+    const bundle = await loadRecorded();
+    const run = bundle.runs[`${caseId}|${faultRate}`];
+    if (!run) throw new Error("that combination was not recorded");
+    return run;
+  },
 
-  tamper: (caseId: string) =>
-    request<TamperResult>(`/cases/${caseId}/ledger/tamper`, { method: "POST" }),
+  async tamper(caseId: string, faultRate: number): Promise<TamperResult> {
+    if (!usingRecorded) {
+      try {
+        return await request<TamperResult>(`/cases/${caseId}/ledger/tamper`,
+                                           { method: "POST" });
+      } catch {
+        usingRecorded = true;
+      }
+    }
+    const bundle = await loadRecorded();
+    return bundle.runs[`${caseId}|${faultRate}`].tamper;
+  },
 };
+
+/** Plain-language labels. The technical word is kept beside them, small. */
+export const VERDICT_WORDS: Record<string, { plain: string; tone: string }> = {
+  VERIFIED: { plain: "checks out", tone: "ok" },
+  REFUTED: { plain: "wrong number", tone: "bad" },
+  UNSUPPORTED: { plain: "cannot be checked", tone: "bad" },
+  DISPUTED: { plain: "records disagree", tone: "warn" },
+  MISCITED: { plain: "wrong proof attached", tone: "bad" },
+};
+
+export const AGENT_WORDS: Record<string, { title: string; does: string }> = {
+  profile: { title: "Account details", does: "who holds the account, and its KYC status" },
+  timeline: { title: "Money flow", does: "what came in, what went out, and how fast" },
+  typology: { title: "Known patterns", does: "checks the case against known fraud shapes" },
+  graph_risk: { title: "Risk signals", does: "structural features of the account's activity" },
+  cross_source: { title: "Complaints and devices", does: "who complained, and who shares a device" },
+};
+
+export function money(cents: number): string {
+  return "$" + (cents / 100).toLocaleString("en-US", { maximumFractionDigits: 0 });
+}
 
 /** Values arrive as integer cents for money metrics; keep them readable. */
 export function formatValue(value: unknown, predicate = ""): string {

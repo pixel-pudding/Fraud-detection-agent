@@ -107,6 +107,67 @@ def get_report(case_id: str, fault_rate: float = 0.0) -> dict:
             "violations": [v.to_dict() for v in run.violations]}
 
 
+def _bank_view(case_id: str) -> dict:
+    """The case as a bank screen: who the accounts are and how money moved.
+
+    The walkthrough needs something recognisable before any of the machinery
+    appears, so this returns the people and the ledger lines rather than
+    claims and verdicts.
+    """
+    snapshot = _snapshot()
+    conn = duckdb.connect(str(snapshot), read_only=True)
+    try:
+        accounts = [
+            {"account_id": r[0], "holder_name": r[1], "account_type": r[2],
+             "country": r[3], "risk_tier": r[4], "is_subject": bool(r[5])}
+            for r in conn.execute(
+                """SELECT account_id, holder_name, account_type, country, risk_tier,
+                          is_subject FROM accounts WHERE case_id = ?
+                   ORDER BY is_subject DESC, account_id""", [case_id]).fetchall()
+        ]
+        flows = {
+            r[0]: {"in_cents": int(r[1] or 0), "out_cents": int(r[2] or 0),
+                   "txn_count": int(r[3] or 0)}
+            for r in conn.execute(
+                """SELECT a.account_id,
+                          SUM(CASE WHEN t.dst_account_id = a.account_id THEN t.amount_cents END),
+                          SUM(CASE WHEN t.src_account_id = a.account_id THEN t.amount_cents END),
+                          COUNT(t.txn_id)
+                   FROM accounts a LEFT JOIN transactions t
+                     ON t.case_id = a.case_id
+                    AND (t.src_account_id = a.account_id OR t.dst_account_id = a.account_id)
+                   WHERE a.case_id = ? GROUP BY a.account_id""", [case_id]).fetchall()
+        }
+        for account in accounts:
+            account.update(flows.get(account["account_id"],
+                                     {"in_cents": 0, "out_cents": 0, "txn_count": 0}))
+        transactions = [
+            {"txn_id": r[0], "timestamp": str(r[1]), "src": r[2], "dst": r[3],
+             "amount_cents": int(r[4]), "channel": r[5]}
+            for r in conn.execute(
+                """SELECT txn_id, timestamp, src_account_id, dst_account_id,
+                          amount_cents, channel FROM transactions
+                   WHERE case_id = ? ORDER BY timestamp""", [case_id]).fetchall()
+        ]
+        counts = {
+            "transactions": len(transactions),
+            "accounts": len(accounts),
+            "devices": conn.execute(
+                "SELECT COUNT(DISTINCT device_id) FROM sessions WHERE case_id = ?",
+                [case_id]).fetchone()[0],
+            "complaints": conn.execute(
+                "SELECT COUNT(*) FROM complaints WHERE case_id = ?", [case_id]).fetchone()[0],
+        }
+    finally:
+        conn.close()
+    return {"accounts": accounts, "transactions": transactions[:60], "counts": counts}
+
+
+@router.get("/cases/{case_id}/bank")
+def bank(case_id: str) -> dict:
+    return {"case_id": case_id, **_bank_view(case_id)}
+
+
 def _trace_rows(run) -> list[dict]:
     published = run.publishable_ids()
     rows = []
@@ -155,6 +216,12 @@ def demo(case_id: str, request: InvestigateRequest | None = None) -> dict:
     return {
         "case_id": case_id,
         "subject_account_id": run.subject_account_id,
+        "bank": _bank_view(case_id),
+        "agents": [
+            {"agent": entry.get("agent"), "claims": entry.get("claims"),
+             "evidence_calls": entry.get("evidence_calls"), "cost": entry.get("cost")}
+            for entry in run.stats["planner_log"] if "agent" in entry
+        ],
         "report": run.report.to_dict(),
         "report_text": run.report.as_text(),
         "trace": _trace_rows(run),

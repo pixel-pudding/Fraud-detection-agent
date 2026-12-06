@@ -2,14 +2,14 @@ import { useState } from "react";
 
 import { api, type DemoRun, type TamperResult } from "../api";
 
-export function LedgerPanel({ run }: { run: DemoRun }) {
+export function LedgerPanel({ run, faultRate }: { run: DemoRun; faultRate: number }) {
   const [tamper, setTamper] = useState<TamperResult | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function onTamper() {
     setBusy(true);
     try {
-      setTamper(await api.tamper(run.case_id));
+      setTamper(await api.tamper(run.case_id, faultRate));
     } finally {
       setBusy(false);
     }

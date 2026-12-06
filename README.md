@@ -65,8 +65,16 @@ python -m uvicorn pvfic.api.app:app --reload --host 127.0.0.1 --port 8000
 cd frontend && npm install && npm run dev        # http://localhost:5173
 ```
 
-The page is built to be understood by someone who has not read the code. It
-shows, for one case:
+The dashboard has two modes, switched in the header.
+
+**Walkthrough** is the default and is built for someone who has never seen the
+project: six steps that play through one investigation — the bank, the
+specialists reading records, the claims they make, the checker re-doing every
+figure, the report being written, and the tamper-evident log. Plain words in
+front, the system's own vocabulary kept small beside them. Press *Play* to
+watch it run, or click any step to jump.
+
+**Technical view** is the detailed instrument panel. For one case it shows:
 
 1. **What the agents claimed** — every claim, what it asserts, what the verifier
    recomputed from the records, and whether the two agree.
@@ -76,7 +84,7 @@ shows, for one case:
 4. **The audit trail** — the hash-chained ledger, and a button that edits one
    past entry on a copy so you can watch the chain name the entry that changed.
 
-The control strip has a *model error rate*. At 0% the model is careful; at 40%
+Both modes share a *model error rate* control. At 0% the model is careful; at 40%
 two claims in five are corrupted on purpose. Turning it up fills the withheld
 panel while the findings stay clean and "unverified statements published" stays
 at zero — that counter is the whole argument of the project in one number.
