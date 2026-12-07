@@ -56,3 +56,6 @@ Thumbs.db
 # Python coverage
 .coverage
 htmlcov/
+
+# built on Vercel from frontend/
+web/dashboard/
