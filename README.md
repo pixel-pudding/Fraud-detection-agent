@@ -12,15 +12,12 @@ At a 20% model error rate an unverified pipeline publishes a large share of stat
 
 ## Live demo
 
-| | |
-|---|---|
-| **[pvfic.vercel.app](https://pvfic.vercel.app)** | ABC Bank explainer — one case told end to end for a non-technical audience. |
-| **[pvfic.vercel.app/dashboard](https://pvfic.vercel.app/dashboard)** | The investigation dashboard. Pick a case, set how often the model is made to lie, and watch the verifier catch it. |
+**[pvfic.vercel.app](https://pvfic.vercel.app)** — the ABC Bank explainer: one
+case told end to end for a non-technical audience. It is a static page and
+needs no backend.
 
-Both are static: the hosted dashboard replays runs recorded from the real
-pipeline (`web/dashboard/runs.json`), so it needs no backend. Point it at a
-running API instead by following [Quick start](#quick-start). See
-[`web/README.md`](web/README.md) for how the site is built and redeployed.
+The investigation dashboard is not hosted; it runs locally against the real
+pipeline. See [Quick start](#quick-start).
 
 > **Research disclaimer:** PVFIC is an academic investigation-support prototype operating strictly on synthetic financial data. It does not process real banking records and never claims to determine real-world criminal guilt.
 
