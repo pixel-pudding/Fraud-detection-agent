@@ -10,6 +10,18 @@ Agents are not allowed to write sentences. They emit typed **claims**; a determi
 
 At a 20% model error rate an unverified pipeline publishes a large share of statements that do not hold up. This one publishes none — see [RESULTS.md](RESULTS.md).
 
+## Live demo
+
+| | |
+|---|---|
+| **[pvfic.vercel.app](https://pvfic.vercel.app)** | ABC Bank explainer — one case told end to end for a non-technical audience. |
+| **[pvfic.vercel.app/dashboard](https://pvfic.vercel.app/dashboard)** | The investigation dashboard. Pick a case, set how often the model is made to lie, and watch the verifier catch it. |
+
+Both are static: the hosted dashboard replays runs recorded from the real
+pipeline (`web/dashboard/runs.json`), so it needs no backend. Point it at a
+running API instead by following [Quick start](#quick-start). See
+[`web/README.md`](web/README.md) for how the site is built and redeployed.
+
 > **Research disclaimer:** PVFIC is an academic investigation-support prototype operating strictly on synthetic financial data. It does not process real banking records and never claims to determine real-world criminal guilt.
 
 ## Architecture
