@@ -142,7 +142,7 @@ interface RecordedBundle {
 
 function loadRecorded(): Promise<RecordedBundle> {
   if (!recorded) {
-    recorded = fetch("./runs.json").then((response) => {
+    recorded = fetch(`${import.meta.env.BASE_URL}runs.json`).then((response) => {
       if (!response.ok) throw new Error("no recorded runs available");
       return response.json() as Promise<RecordedBundle>;
     });

@@ -1,9 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
-  // relative asset paths so the built app can be hosted from any sub-path
-  base: "./",
+export default defineConfig(({ command }) => ({
+  // The built dashboard is served from /dashboard/ on the static host. A
+  // relative base ("./") breaks there: the host answers /dashboard without
+  // redirecting to /dashboard/, so "./assets/..." resolves against the site
+  // root and 404s. An absolute base works at both /dashboard and /dashboard/.
+  // The dev server still serves from the root, where it is simpler to reach.
+  base: command === "build" ? process.env.VITE_BASE ?? "/dashboard/" : "/",
   plugins: [react()],
   server: {
     port: 5173,
@@ -25,4 +29,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));
